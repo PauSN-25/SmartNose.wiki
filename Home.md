@@ -1,5 +1,5 @@
-
-# 1. Instalación del entorno Arduino IDE
+# Guía detallada instalación SmartNose
+# 1. Configuración del entorno Arduino IDE
 
 ## 1.1. Instalar Arduino IDE
 Descarga e instala la versión **Arduino IDE 2.3.4** desde la web oficial:  
