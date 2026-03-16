@@ -1,4 +1,7 @@
 # Guía detallada instalación SmartNose
+
+> 📌 **Nota sobre las versiones del código:** > Las instrucciones de instalación y configuración descritas en esta guía son válidas para **todas las versiones** de código incluidas en este repositorio. Sin embargo, la sección correspondiente a la **ejecución del prototipo** se centra específicamente en explicar la versión alojada en la carpeta `SmartNose.codes.2`, la cual implementa la configuración de los sensores mediante **perfiles térmicos**.
+
 # 1. Configuración del entorno Arduino IDE
 
 ## 1.1. Instalar Arduino IDE
@@ -97,7 +100,7 @@ delay(1000);
 
 ## 1.6. Cargar el código principal
 
-1. Abre el archivo `SN.ino`.
+1. Abre el archivo `SN_HP.ino`.
 2. Selecciona la placa **Arduino Nano ESP32** y el puerto **COM/USB** correcto.
 3. Haz clic en **Subir** para cargar el programa.
 
@@ -125,7 +128,7 @@ Debería mostrar una versión igual o superior a **3.11**.
 En **Windows**, abre el **Símbolo del sistema (CMD)** o **PowerShell** y ejecuta el siguiente comando:
 
 ```bash
-pip install pyserial matplotlib numpy scipy openpyxl
+pip install pyserial pandas numpy matplotlib seaborn scikit-learn openpyxl
 ```
 
 Esto instalará las librerías necesarias para la ejecución del proyecto **SmartNose**.
@@ -144,13 +147,16 @@ numpy
 openpyxl
 pyserial
 scipy
+pandas
+seaborn
+scikit-learn
 ```
 
 ---
 
 ## 2.3. Conexión con el ESP32
 
-Para poder ejecutar el script de Python (`SmartNose.py`), es necesario identificar el **puerto serial (COM)** donde está conectado el **ESP32**.
+Para poder ejecutar el script de Python (`SN_Python_Adq_HP.py`), es necesario identificar el **puerto serial (COM)** donde está conectado el **ESP32**.
 
 1. Conecta el ESP32 al ordenador mediante el cable USB-C.
 2. Abre **Arduino IDE** y verifica en **Herramientas → Puerto** el número del puerto (por ejemplo, `COM9` o `/dev/ttyUSB0`).
@@ -235,8 +241,8 @@ Fuente 12 V DC | + | VIN (MOSFET) | Alimentación principal
 
 Una vez conectados los dispositivos e instalados correctamente todos los programas y librerías, sigue los siguientes pasos para poner en funcionamiento el sistema **SmartNose**:
 
-1. **Sube el sketch** `SN.ino` al **ESP32** desde Arduino IDE.  
-2. **Ejecuta el archivo** `SmartNose.py` con Python o desde la terminal con VS Code.
+1. **Sube el sketch** `SN_HP.ino` al **ESP32** desde Arduino IDE.  
+2. **Ejecuta el archivo** `SN_Python_Adq_HP.py` con Python o desde la terminal con VS Code.
 
 ---
 
@@ -246,153 +252,55 @@ Al ejecutar el script, verás un flujo similar en la consola:
 
 ```
 
-📂 Archivos se guardarán en: [Ruta del directorio del archivo SmartNose.py]
-🔄 Esperando conexión con ESP32...
-ESP32: READY
-✅ ESP32 listo.
+🔌 Conectando a COM9...
+🔄 Esperando conexión con Arduino ...
+✅ Arduino listo.
 
 ```
 
-El programa pedirá los parámetros del ensayo antes de iniciar la medición.
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p data-path-to-node="3" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">El programa pedirá los parámetros generales del ensayo y la configuración de las fases antes de iniciar la medición.</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c3392757462="" class="ng-tns-c3392757462-291 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c3392757462="" class="code-block ng-tns-c3392757462-291 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="code-block-decoration header-formatted gds-title-s ng-tns-c3392757462-291 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-291" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Plaintext</span><div _ngcontent-ng-c3392757462="" class="buttons ng-tns-c3392757462-291 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3392757462="" aria-label="Copiar código" mat-icon-button="" mattooltip="Copiar código" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c3392757462-291 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c3392757462="" role="img" fonticon="content_copy" class="mat-icon notranslate gds-icon-s google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----><!----></div><!----><div _ngcontent-ng-c3392757462="" class="formatted-code-block-internal-container ng-tns-c3392757462-291" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="animated-opacity ng-tns-c3392757462-291" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-291" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c3392757462="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3392757462-291" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">========================================
+   NUEVO ENSAYO DE ADQUISICIÓN
+========================================
+1. Nombre de la Carpeta: [ Directorio donde se agruparán los resultados dentro de la ruta del script. ]
+2. Nombre del Ensayo: [ Identificador principal del experimento. ]
+3. Usuario / Investigador: [ Nombre de la persona que realiza el ensayo. ]
+</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="5" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">A diferencia de versiones anteriores, este script tiene <b data-path-to-node="5" data-index-in-node="56" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">dos fases predefinidas</b> (Ventilación y Medición). Solo necesitarás introducir los tiempos y el nombre de la muestra:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c3392757462="" class="ng-tns-c3392757462-292 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c3392757462="" class="code-block ng-tns-c3392757462-292 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="code-block-decoration header-formatted gds-title-s ng-tns-c3392757462-292 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-292" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Plaintext</span><div _ngcontent-ng-c3392757462="" class="buttons ng-tns-c3392757462-292 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3392757462="" aria-label="Copiar código" mat-icon-button="" mattooltip="Copiar código" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c3392757462-292 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c3392757462="" role="img" fonticon="content_copy" class="mat-icon notranslate gds-icon-s google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----><!----></div><!----><div _ngcontent-ng-c3392757462="" class="formatted-code-block-internal-container ng-tns-c3392757462-292" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="animated-opacity ng-tns-c3392757462-292" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-292" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c3392757462="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3392757462-292" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">--- Configuración FASE 0: VENTILACIÓN ---
+   Duración Ventilación (minutos): [ Tiempo de purga con aire limpio. El ventilador se fija al 100% y la cámara debe estar abierta. Permite decimales. ]
 
-```
-Nombre del ensayo: [ Nombre con el que se guardarán los resultados de la medición. ]
-Número de fases: [ Permite dividir la medición en distintas fases (por ejemplo, una para ventilación y otra para medición con muestra). ]
-```
+--- Configuración FASE 1: MEDICIÓN ---
+   Nombre de la Muestra: [ Identificador de la muestra que se va a evaluar (ej. AOVE_10ml). ]
+   Duración Medición (minutos): [ Tiempo de exposición de los sensores a la muestra. El ventilador se apaga (0%) y la cámara debe estar cerrada. ]
+</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="7" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Una vez introducida la configuración, el programa se conecta con el microcontrolador y queda a la espera de confirmación física (presionar ENTER) para iniciar la primera fase:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c3392757462="" class="ng-tns-c3392757462-293 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c3392757462="" class="code-block ng-tns-c3392757462-293 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="code-block-decoration header-formatted gds-title-s ng-tns-c3392757462-293 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-293" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Plaintext</span><div _ngcontent-ng-c3392757462="" class="buttons ng-tns-c3392757462-293 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3392757462="" aria-label="Copiar código" mat-icon-button="" mattooltip="Copiar código" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c3392757462-293 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c3392757462="" role="img" fonticon="content_copy" class="mat-icon notranslate gds-icon-s google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----><!----></div><!----><div _ngcontent-ng-c3392757462="" class="formatted-code-block-internal-container ng-tns-c3392757462-293" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="animated-opacity ng-tns-c3392757462-293" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-293" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c3392757462="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3392757462-293" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🚀 INICIANDO FASE: VENTILACION
+✅ Arduino ha recibido configuración inicial.
+🔴 FASE VENTILACIÓN: Asegúrate de que la CÁMARA y el OBTURADOR ESTÉN ABIERTOS.
+👉 Presiona ENTER para arrancar fase VENTILACION... 
+⏳ Midiendo... (Iniciado a las 10:15:30) - Pulsa 'S' para parar emergencia
+</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="9" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Al pulsar ENTER, se abrirá una ventana emergente con un <b data-path-to-node="9" data-index-in-node="56" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">gráfico circular dinámico</b> (reloj de progreso) que se actualizará mostrando el tiempo transcurrido y restante de la fase actual (en color azul para ventilación y naranja/amarillo para medición).</p><p data-path-to-node="10" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Al terminar el tiempo de la fase de ventilación, el programa emitirá un aviso sonoro e indicará por pantalla las instrucciones exactas para introducir la muestra:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c3392757462="" class="ng-tns-c3392757462-294 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c3392757462="" class="code-block ng-tns-c3392757462-294 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="code-block-decoration header-formatted gds-title-s ng-tns-c3392757462-294 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-294" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Plaintext</span><div _ngcontent-ng-c3392757462="" class="buttons ng-tns-c3392757462-294 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3392757462="" aria-label="Copiar código" mat-icon-button="" mattooltip="Copiar código" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c3392757462-294 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c3392757462="" role="img" fonticon="content_copy" class="mat-icon notranslate gds-icon-s google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----><!----></div><!----><div _ngcontent-ng-c3392757462="" class="formatted-code-block-internal-container ng-tns-c3392757462-294" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="animated-opacity ng-tns-c3392757462-294" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-294" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c3392757462="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3392757462-294" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">✅ Fase VENTILACION terminada por tiempo.
 
-Parámetros de configuración de fases:
+🚀 INICIANDO FASE: MEDICION
+✅ Arduino ha recibido configuración inicial.
 
-```
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+🛑 ¡ATENCIÓN! CIERRE EL OBTURADOR, INTRODUZCA MUESTRA 'AOVE_10ml' Y CIERRE LA CÁMARA.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+👉 Presiona ENTER para arrancar fase MEDICION... 
+⏳ Midiendo... (Iniciado a las 10:20:35) - Pulsa 'S' para parar emergencia
+</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="12" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Al finalizar el tiempo programado para la fase de medición, el ensayo concluye automáticamente, emite tres pitidos y guarda los datos:</p><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c3392757462="" class="ng-tns-c3392757462-295 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c3392757462="" class="code-block ng-tns-c3392757462-295 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="code-block-decoration header-formatted gds-title-s ng-tns-c3392757462-295 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-295" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Plaintext</span><div _ngcontent-ng-c3392757462="" class="buttons ng-tns-c3392757462-295 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3392757462="" aria-label="Copiar código" mat-icon-button="" mattooltip="Copiar código" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-mdc-tooltip-trigger copy-button ng-tns-c3392757462-295 mat-unthemed ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_a9ab998cdbb43109&quot;,&quot;c_5ab8ac82b2183dbe&quot;,null,&quot;rc_006f53efd8eaa068&quot;,null,null,&quot;es&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><mat-icon _ngcontent-ng-c3392757462="" role="img" fonticon="content_copy" class="mat-icon notranslate gds-icon-s google-symbols mat-ligature-font mat-icon-no-color" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="content_copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----><!----></div><!----><!----></div><!----><div _ngcontent-ng-c3392757462="" class="formatted-code-block-internal-container ng-tns-c3392757462-295" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c3392757462="" class="animated-opacity ng-tns-c3392757462-295" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c3392757462="" class="ng-tns-c3392757462-295" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c3392757462="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c3392757462-295" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">✅ Fase MEDICION terminada por tiempo.
 
-Configuración fase 1 (ID: F.1):
-Muestra: [Introducir tipo de muestra que estará dentro de la cámara durante esta medición, por ejemplo: No/nada para la ventilación, o 10ml AOVE]
-Cámara (a=abierta, c=cerrada): [Normalmente se selecciona abierta para las ventilaciones y cerrada para las mediciones con muestras]
-Duración (minutos): [Introducir la duración en minutos de esta fase, permite números enteros y decimales, por ejemplo 0.5 para 30 segundos]
-Velocidad ventilador (0-100): [Configuración de la velocidad del ventilador durante esta fase, 0% - 100%, 
-Normalmente para ventilación 100% y para toma de medidas 0%, pero se puede experimentar con las fases y las velocidades, según el objetivo]
-```
-A continuación pide configuración de la siguientes fases hasta completar el número de fases que hemos determinado al principio.
-Ejemplo de configuración de fase:
-```
-Configuración fase 2 (ID: F.2):
-Muestra: AOVE 10ml
-Cámara (a=abierta, c=cerrada): c
-Duración (minutos): 10
-Velocidad ventilador (0-100): 0
+✅ ENSAYO COMPLETO.
+💾 Datos guardados en: [Ruta completa del archivo .csv generado]
 
+========================================
+   NUEVO ENSAYO DE ADQUISICIÓN
+========================================
+1. Nombre de la Carpeta: 
+</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><p data-path-to-node="14" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">El programa entra en bucle permitiendo iniciar un nuevo ensayo de forma continua, o salir en cualquier momento presionando <code data-path-to-node="14" data-index-in-node="123" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Ctrl + C</code>.</p><hr data-path-to-node="15" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><h2 data-path-to-node="16" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">4.4. Archivos generados</h2><p data-path-to-node="17" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Tras cada ensayo se crea un <b data-path-to-node="17" data-index-in-node="28" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">único archivo</b> dentro de la subcarpeta que indicaste al inicio, la cual se genera en el mismo directorio que el script <code data-path-to-node="17" data-index-in-node="146" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">SN_Python_Adq_HP.py</code>.</p>
+Tipo de archivo | Descripción
+-- | --
+CSV (Datos y Metadatos) | Archivo unificado que contiene un encabezado detallado con los parámetros del ensayo y todas las lecturas de los sensores para ambas fases.
 
-```
-
-Una vez que se introduce la configuración de todas las fases, se recuerdan los parámetros de la fase que corresponde y queda a la espera de recibir ENTER para iniciar la medición, por ejemplo:
-
-```
-
-Configurando fase 1: F.1
-Muestra: NO
-Cámara: abierta
-Duración (minutos): 10
-Velocidad ventilador (%): 100
-✅ Arduino listo para recibir configuración.
-Presiona ENTER para iniciar la fase 'F.1'...
-⏳ Medición en curso en fase 'F.1'... (pulsa S para STOP)
-
-```
-
-Al pulsar ENTER se abrirá una ventana con cuatro gráficas actualizadas cada 2 segundos, con las variables:
-
-- Gas (kΩ)
-- Humedad (%)
-- Temperatura (°C)
-- Presión (hPa)
-
-Al terminar el tiempo de la fase mostrará:
-```
-✅ Fase 'F.1' finalizada
-Presiona ENTER para continuar a la siguiente fase…
-```
-Al pulsar ENTER recordará la configuración de la siguiente fase y volverá a pedir ENTER para continuar con la medición
-````
-Configurando fase 2: F.2
-Muestra: AOVE 10ml
-Cámara: cerrada
-Duración (minutos): 10.0
-Velocidad ventilador (%): 0
-✅ Arduino listo para recibir configuración.
-Presiona ENTER para iniciar la fase 'F.2'...
-⏳ Medición en curso en fase 'F.2'... (pulsa S para STOP)
-
-````
-
-Al finalizar todas las fases indicadas:
-
-````
-
-✅ Fase 'F.2' finalizada
-📁 CSV final con suavizado guardado en: [Directorio del archivo]
-📊 Excel guardado correctamente: [Directorio del archivo]
-✅ Ensayo finalizado correctamente.
-Ensayo finalizado. Puedes iniciar otro ensayo o presionar Ctrl+C para salir.
-
-Nombre del ensayo:
-
-````
-
-El programa permite iniciar un nuevo ensayo o salir con `Ctrl + C`.
-
----
-
-## 4.4. Archivos generados
-
-Tras cada ensayo se crean dos archivos en el mismo directorio que el script `SmartNose.py`:
-
-| Tipo de archivo | Descripción |
-|:-----------------|:-------------|
-| **CSV (Raw Data)** | Contiene los datos sin procesar registrados durante el ensayo. |
-| **Excel (.xlsx)** | Archivo procesado con tres hojas: *Parámetros*, *Datos* y *Gráficas*. |
-
----
-
-## 4.5. Contenido del archivo Excel
-
-### **Hoja 1 — Parámetros**
-
-| Campo | Descripción |
-|:------|:-------------|
-| Nombre del ensayo | Identificación del ensayo |
-| Fecha de inicio | Fecha y hora de ejecución |
-| Fases | Número de fases configuradas |
-| Muestra | Descripción de la muestra |
-| Cámara | Estado: abierta (a) o cerrada (c) |
-| Duración (min) | Duración de cada fase |
-| Ventilador (%) | Velocidad del ventilador por fase |
-
-También incluye parámetros de ajuste calculados cuando solo hay **una fase**, y los parámetros estadísticos calculados:
-
-| Variable | y₀ | A | k | R² | Media | Std | Var | Min | Max |
-|:----------|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Gas | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| Humedad | ... | ... | ... | ... | ... | ... | ... | ... |
-| Temperatura | ... | ... | ... | ... | ... | ... | ... | ... |
-| Presión | ... | ... | ... | ... | ... | ... | ... | ... |
-
----
-
-### **Hoja 2 — Datos**
-
-| Fase | Tiempo (s) | PWM | Temp_A (°C) | Temp_B (°C) | Temp_C (°C) | Hum_A (%) | Hum_B (%) | Hum_C (%) | Pres_A (hPa) | Pres_B (hPa) | Pres_C (hPa) | Gas_A (kΩ) | Gas_B (kΩ) | Gas_C (kΩ) | Hum_Media (%) | Gas_Media (kΩ) | Hum_Media_Suavizada (%) | Gas_Media_Suavizada (kΩ) |
-|:------|:-----------|:----|:-------------|:-------------|:-------------|:------------|:------------|:------------|:---------------|:---------------|:---------------|:-------------|:-------------|:-------------|:----------------|:----------------|:-------------------------|:-------------------------|
-
----
-
-### **Hoja 3 — Gráficas**
-
-Contiene imágenes generadas automáticamente que muestran la evolución temporal de las variables:
-
-- Gas, Humedad, Temperatura y Presión.  
-- Medias suavizadas de los tres sensores.  
-- Funciones de ajuste, si se calcularon.
-
-
-
-
-
+<p data-path-to-node="29" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><i data-path-to-node="29" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">(Nota: Dentro del archivo CSV, se incluye una marca de tiempo adicional <code data-path-to-node="29" data-index-in-node="72" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># --- INICIO REAL FASE [NOMBRE]: HH:MM:SS ---</code> cada vez que el usuario presiona ENTER para iniciar físicamente una lectura).</i></p></body></html><!--EndFragment-->
+</body>
+</html>
