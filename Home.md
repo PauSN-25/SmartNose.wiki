@@ -93,7 +93,7 @@ void loop() {
 
 ## 1.6. Cargar el código principal versión SmartNose.codes.3
 
-1. Abre el archivo `SN1_Wifi.ino`.
+1. Abre el archivo `SN0_Wifi.ino`.
 2. Selecciona la placa **Arduino Nano ESP32**.
 3. Haz clic en **Subir** para cargar el programa.
 
@@ -148,13 +148,13 @@ scikit-learn
 
 ## 2.3. Conexión Wi-Fi / TCP con el ESP32
 
-A diferencia de versiones anteriores por cable USB, la comunicación entre el **ESP32-S3** y el script `SN1-WIFI-DERIVA.py` se realiza de forma inalámbrica mediante **Wi-Fi y sockets TCP**:
+A diferencia de versiones anteriores por cable USB, la comunicación entre el **ESP32-S3** y el script `SN0-WIFI-DERIVA.py` se realiza de forma inalámbrica mediante **Wi-Fi y sockets TCP**:
 
 1. Al encenderse, el ESP32 crea su propio punto de acceso Wi-Fi (*Access Point*):
-   * **SSID:** `Arduino_NANOESP32_SN1`
-   * **Contraseña:** `Arduino_NANOESP32_SN1`
+   * **SSID:** `Arduino_NANOESP32_SN0`
+   * **Contraseña:** `Arduino_NANOESP32_SN0`
 2. Conecta tu ordenador a esa red Wi-Fi antes de iniciar el script.
-3. Abre el archivo `SN1-WIFI-DERIVA.py` y comprueba que la dirección IP y el puerto TCP coinciden con los definidos en el microcontrolador:
+3. Abre el archivo `SN0-WIFI-DERIVA.py` y comprueba que la dirección IP y el puerto TCP coinciden con los definidos en el microcontrolador:
 
 ```python
 # Configuración del dispositivo (Wi-Fi / TCP)
@@ -174,7 +174,7 @@ Una vez instalado:
 
 1. Abre Visual Studio Code.
 2. Selecciona **Archivo → Abrir carpeta...** y elige la carpeta del proyecto SmartNose.
-3. Abre el archivo `SN1-WIFI-DERIVA.py` para revisar o modificar los parámetros del ensayo o de estabilización.
+3. Abre el archivo `SN0-WIFI-DERIVA.py` para revisar o modificar los parámetros del ensayo o de estabilización.
 4. Usa la terminal integrada (**Ctrl + `**) para ejecutar directamente el script.
 
 ---
@@ -217,13 +217,12 @@ El diagrama muestra las conexiones de los tres sensores **BME688**, el **MOSFET 
 | **BME688-A** | CS | D7 | Chip Select del sensor A |
 | **BME688-B** | CS | D6 | Chip Select del sensor B |
 | **BME688-C** | CS | D5 | Chip Select del sensor C |
-| **MOSFET LR7843** | SIG | D2 | Control PWM del ventilador (25 kHz) |
-| | VCC | VBUS | Alimentación 5 V del USB-C |
+| **MOSFET LR7843** | PWM | D2 | Control PWM del ventilador (25 kHz) |
 | | GND | GND | Tierra común |
 | **Ventilador** | + | V+ (LR7843) | Positivo del ventilador |
-| | − | V− (LR7843) | Negativo del ventilador |
-| **Fuente 12 V DC** | + | VIN (LR7843) | Alimentación principal |
-| | − | GND (LR7843) | Retorno / referencia común |
+| | − | LOAD (LR7843) | Negativo del ventilador |
+| **Fuente 12 V DC** | + | V+ (LR7843) | Alimentación principal |
+| | − | V- (LR7843) | Retorno / referencia común |
 
 ---
 
@@ -233,11 +232,11 @@ En esta versión (`SmartNose.codes.3`), el **ESP32-S3** crea su propia red Wi-Fi
 
 Para poner en funcionamiento el sistema **SmartNose - 1**:
 
-1. **Sube el sketch** `SN1_Wifi.ino` al **ESP32** desde Arduino IDE y asegúrate de que la placa esté alimentada.
+1. **Sube el sketch** `SN0_Wifi.ino` al **ESP32** desde Arduino IDE y asegúrate de que la placa esté alimentada.
 2. **Conecta tu ordenador a la red Wi-Fi** generada por el dispositivo:
-   * **SSID:** `Arduino_NANOESP32_SN1`
-   * **Contraseña:** `Arduino_NANOESP32_SN1`
-3. **Ejecuta el archivo** `SN1-WIFI-DERIVA.py` con Python o desde la terminal integrada de VS Code.
+   * **SSID:** `Arduino_NANOESP32_SN0`
+   * **Contraseña:** `Arduino_NANOESP32_SN0`
+3. **Ejecuta el archivo** `SN0-WIFI-DERIVA.py` con Python o desde la terminal integrada de VS Code.
 
 ---
 
@@ -256,7 +255,7 @@ A continuación, solicitará los metadatos generales del ensayo:
 
 ```text
 ========================================
-   NUEVO ENSAYO SmartNose - 1
+   NUEVO ENSAYO SmartNose - 0
 ========================================
 1. Nombre de la Carpeta: [ Directorio donde se agruparán los resultados dentro de la ruta del script. ]
 2. Nombre del Ensayo: [ Identificador principal del experimento. ]
@@ -326,7 +325,7 @@ Al finalizar el tiempo programado para la fase de medición, el ensayo concluye 
 💾 Datos guardados en: [Ruta completa del archivo .csv generado]
 
 ========================================
-   NUEVO ENSAYO SmartNose - 1
+   NUEVO ENSAYO SmartNose - 0
 ========================================
 1. Nombre de la Carpeta: 
 ```
@@ -341,6 +340,6 @@ Tras cada ensayo se crea un **único archivo** con formato `AAAA.MM.DD_HH.MM.SS_
 
 | Tipo de archivo | Descripción |
 |---|---|
-| **CSV (Datos y Metadatos)** | Archivo unificado con encabezado de metadatos del ensayo (`# --- METADATA ENSAYO SN-1 ---`) y lecturas completas de los tres sensores: `Fase`, `Tiempo_Global_s`, `PWM`, `Paso`, `Temp_Objetivo`, `Temp_A/B/C`, `Hum_A/B/C`, `Pres_A/B/C` y `Gas_A/B/C`. |
+| **CSV (Datos y Metadatos)** | Archivo unificado con encabezado de metadatos del ensayo (`# --- METADATA ENSAYO SN-0 ---`) y lecturas completas de los tres sensores: `Fase`, `Tiempo_Global_s`, `PWM`, `Paso`, `Temp_Objetivo`, `Temp_A/B/C`, `Hum_A/B/C`, `Pres_A/B/C` y `Gas_A/B/C`. |
 
 *(Nota: Dentro del archivo CSV se incluye la marca de tiempo `# --- INICIO REAL FASE [NOMBRE]: HH:MM:SS ---` cada vez que se pulsa ENTER para iniciar físicamente una fase).*
