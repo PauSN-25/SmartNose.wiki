@@ -1,8 +1,7 @@
-
 # Guía detallada instalación SmartNose
 
 > 📌 **Nota sobre las versiones del código:**  
-> Las instrucciones de instalación y configuración descritas en esta guía son válidas para **todas las versiones** de código incluidas en este repositorio. Sin embargo, la sección correspondiente a la **ejecución del prototipo** se centra específicamente en explicar la versión alojada en la carpeta `SmartNose.codes.3`, la cual implementa **comunicación inalámbrica Wi-Fi (TCP)**, **perfiles térmicos** y **parada automática por estabilización de deriva**.
+> Las instrucciones de instalación y configuración descritas en esta guía son válidas para **todas las versiones** de código incluidas en este repositorio. Sin embargo, la sección correspondiente a la **ejecución del prototipo** se centra específicamente en explicar la versión alojada en la carpeta `SmartNose.codes.3`, la cual implementa **comunicación inalámbrica Wi-Fi (sockets TCP)**, **perfiles térmicos** y **parada automática por estabilización de deriva**.
 
 # 1. Configuración del entorno Arduino IDE
 
@@ -54,7 +53,7 @@ Herramientas → Placa → Arduino ESP32 Boards → Arduino Nano ESP32
 
 ## 1.4. Verificar conexión del ESP32-S3
 
-1. Conecta tu placa **ESP32-S3** al ordenador por USB.  
+1. Conecta tu placa **ESP32-S3** al ordenador por USB (necesario únicamente para cargar el firmware).  
 2. En **Herramientas → Puerto**, selecciona el puerto correspondiente  
 (por ejemplo, `COM9` en Windows o `/dev/ttyUSB0` en Linux).  
 3. En **Herramientas → Placa**, asegúrate de tener seleccionada:
@@ -122,10 +121,10 @@ Debería mostrar una versión igual o superior a **3.11**.
 En **Windows**, abre el **Símbolo del sistema (CMD)** o **PowerShell** y ejecuta el siguiente comando:
 
 ```bash
-pip install pyserial pandas numpy matplotlib seaborn scikit-learn openpyxl
+pip install pandas numpy matplotlib seaborn scikit-learn openpyxl
 ```
 
-Esto instalará las librerías necesarias para la ejecución del proyecto **SmartNose**.
+*(Nota: Al realizarse la comunicación mediante sockets TCP estándar de Python (`socket`), ya no es necesario instalar `pyserial` para esta versión).*
 
 Para verificar que se instalaron correctamente, ejecuta:
 
@@ -139,7 +138,6 @@ Deberías ver una lista similar a esta, con las librerías instaladas:
 matplotlib
 numpy
 openpyxl
-pyserial
 scipy
 pandas
 seaborn
@@ -148,37 +146,36 @@ scikit-learn
 
 ---
 
-## 2.3. Conexión con el ESP32
+## 2.3. Conexión Wi-Fi / TCP con el ESP32
 
-Para poder ejecutar el script de Python (`SN1-WIFI-DERIVA.py`), es necesario identificar el **puerto serial (COM)** donde está conectado el **ESP32**.
+A diferencia de versiones anteriores por cable USB, la comunicación entre el **ESP32-S3** y el script `SN1-WIFI-DERIVA.py` se realiza de forma inalámbrica mediante **Wi-Fi y sockets TCP**:
 
-1. Conecta el ESP32 al ordenador mediante el cable USB-C.
-2. Abre **Arduino IDE** y verifica en **Herramientas → Puerto** el número del puerto (por ejemplo, `COM9` o `/dev/ttyUSB0`).
-3. Abre el archivo `SmartNose.py` con un editor de texto y busca la sección de configuración del puerto serial.
-4. Sustituye el valor del puerto por el que corresponda en tu sistema.
-
-Ejemplo en el código:
+1. Al encenderse, el ESP32 crea su propio punto de acceso Wi-Fi (*Access Point*):
+   * **SSID:** `Arduino_NANOESP32_SN1`
+   * **Contraseña:** `Arduino_NANOESP32_SN1`
+2. Conecta tu ordenador a esa red Wi-Fi antes de iniciar el script.
+3. Abre el archivo `SN1-WIFI-DERIVA.py` y comprueba que la dirección IP y el puerto TCP coinciden con los definidos en el microcontrolador:
 
 ```python
-# Configuración del puerto serial
-SERIAL_PORT = "COM9"      # Cambiar por el puerto correcto
-BAUD_RATE = 115200
+# Configuración del dispositivo (Wi-Fi / TCP)
+IP_ESP32 = "192.168.4.1"   # IP del punto de acceso del ESP32
+PUERTO_TCP = 5000          # Puerto del servidor TCP
 ```
 
 ---
 
 ## 2.4. Edición del código Python
 
-Para editar el código se recomienda usar **Visual Studio Code (VS Code)**, un entorno potente y gratuito.
-Descárgalo desde:
+Para editar el código se recomienda usar **Visual Studio Code (VS Code)**, un entorno potente y gratuito.  
+Descárgalo desde:  
 🔗 [https://code.visualstudio.com/](https://code.visualstudio.com/)
 
 Una vez instalado:
 
 1. Abre Visual Studio Code.
 2. Selecciona **Archivo → Abrir carpeta...** y elige la carpeta del proyecto SmartNose.
-3. Abre el archivo `SmartNose.py` para revisar o modificar el código.
-4. Usa la terminal integrada (**Ctrl + `**) para ejecutar directamente código.
+3. Abre el archivo `SN1-WIFI-DERIVA.py` para revisar o modificar los parámetros del ensayo o de estabilización.
+4. Usa la terminal integrada (**Ctrl + `**) para ejecutar directamente el script.
 
 ---
 # 3. Montaje del Hardware
@@ -232,7 +229,7 @@ El diagrama muestra las conexiones de los tres sensores **BME688**, el **MOSFET 
 
 # 4. Ejecución del Prototipo
 
-En esta versión (`SmartNose.codes.3`), el **ESP32-S3** crea su propia red Wi-Fi (modo *Access Point*) y se comunica con el ordenador mediante **sockets TCP**, eliminando la necesidad de mantener el cable USB conectado durante los ensayos.
+En esta versión (`SmartNose.codes.3`), el **ESP32-S3** crea su propia red Wi-Fi (modo *Access Point*) y se comunica con el ordenador mediante **sockets TCP**, eliminando la necesidad de mantener el cable USB conectado al PC durante los ensayos.
 
 Para poner en funcionamiento el sistema **SmartNose - 1**:
 
@@ -246,10 +243,10 @@ Para poner en funcionamiento el sistema **SmartNose - 1**:
 
 ## 4.1. Flujo de comunicación y ensayo
 
-Al ejecutar el script, el programa se conectará automáticamente al servidor TCP del ESP32 (`192.168.4.2:5000`) y mostrará en consola:
+Al ejecutar el script, el programa se conectará automáticamente al servidor TCP del ESP32 en el puerto `5000` y mostrará en consola:
 
 ```text
-📡 Conectando con ESP32 en 192.168.4.2:5000...
+📡 Conectando con ESP32 en 192.168.4.1:5000...
 ✅ Conexion TCP establecida.
 🔄 Esperando conexion Wi-Fi con el ESP32 ...
 ✅ ESP32 listo.
@@ -277,7 +274,7 @@ El script cuenta con **dos fases predefinidas** (**Ventilación** y **Medición*
    Duración Medición (minutos): [ Tiempo de exposición a la muestra. Ventilador al 0% y cámara cerrada. ]
 ```
 
-Una vez configurados los parámetros, el script enviará la configuración por Wi-Fi y esperará confirmación manual (**ENTER**) para arrancar la primera fase:
+Una vez configurados los parámetros, el script enviará la configuración por Wi-Fi/TCP y esperará confirmación manual (**ENTER**) para arrancar la primera fase:
 
 ```text
 🚀 INICIANDO FASE: VENTILACION
@@ -299,7 +296,7 @@ Durante la **Fase 0 (Ventilación)**, el script monitoriza continuamente la resi
   ```text
   📊 Derivas (%/min) -> A:  -0.45 | B:   0.32 | C:  -0.18 | Estabilidad:  15/30.0s
   ```
-* Si los tres sensores mantienen simultáneamente una deriva absoluta **inferior al 2.0 %/min** durante **30 segundos consecutivos**, el sistema da por estabilizada la línea base, emite tres pitidos y envía automáticamente la orden `STOP` para finalizar la ventilación antes del tiempo máximo programado.
+* Si los tres sensores mantienen simultáneamente una deriva absoluta **inferior al 2.0 %/min** durante **30 segundos consecutivos**, el sistema da por estabilizada la línea base, emite tres pitidos y envía automáticamente la orden `STOP` por TCP para finalizar la ventilación antes del tiempo máximo programado.
 
 ---
 
@@ -347,5 +344,3 @@ Tras cada ensayo se crea un **único archivo** con formato `AAAA.MM.DD_HH.MM.SS_
 | **CSV (Datos y Metadatos)** | Archivo unificado con encabezado de metadatos del ensayo (`# --- METADATA ENSAYO SN-1 ---`) y lecturas completas de los tres sensores: `Fase`, `Tiempo_Global_s`, `PWM`, `Paso`, `Temp_Objetivo`, `Temp_A/B/C`, `Hum_A/B/C`, `Pres_A/B/C` y `Gas_A/B/C`. |
 
 *(Nota: Dentro del archivo CSV se incluye la marca de tiempo `# --- INICIO REAL FASE [NOMBRE]: HH:MM:SS ---` cada vez que se pulsa ENTER para iniciar físicamente una fase).*
-
-```
